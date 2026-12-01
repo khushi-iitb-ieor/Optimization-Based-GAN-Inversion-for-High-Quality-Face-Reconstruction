@@ -22,12 +22,6 @@ This project:
 2. Inverts the trained generator on **10 unseen face photographs** by optimizing a random `z ∈ R^100`.
 3. Evaluates reconstructions with **MSE, PSNR and SSIM**, plus error maps, latent-space diagnostics, a random-restart experiment, and an ablation over step budget and loss function. The 10-image evaluation is run **twice with independent random seeds** to show run-to-run variability.
 
-<p align="center">
-  <img src="assets/fig_samples.png" width="35%" alt="DCGAN samples"/>
-  <img src="assets/fig_recon.png" width="50%" alt="Original vs reconstruction"/>
-</p>
-<p align="center"><em>Left: unconditional DCGAN samples (epoch 25). Right: original target vs. inversion after 5000 steps.</em></p>
-
 ---
 
 ## Architecture
@@ -103,15 +97,6 @@ Inversion starts from a random `z`, so the evaluation was run twice with indepen
 
 Both runs agree on the **best three** targets (`face04`, `face09`, `face02`) and on the **worst** (`face01`). Individual images can still shift by up to about 0.13 SSIM between runs (e.g. `face03`: 0.528 vs 0.399), which reflects the non-convex landscape described below.
 
-<p align="center">
-  <img src="assets/fig_grid.png" width="95%" alt="Reconstruction grid (Run A)"/>
-</p>
-<p align="center"><em>Run A. Top: original images. Bottom: DCGAN reconstructions.</em></p>
-
-<p align="center">
-  <img src="assets/fig_box.png" width="95%" alt="Metric distribution (Run B)"/>
-</p>
-<p align="center"><em>Run B metric distributions.</em></p>
 
 **Best / worst reconstructions (Run B, by SSIM)**
 
@@ -132,24 +117,12 @@ Brighter targets reconstruct better in this sample (correlation between mean bri
 - MSE 0.009287, PSNR 20.32 dB, SSIM 0.5768
 - Mean absolute pixel error 0.0648; error concentrates on hair, eyes and background
 
-<p align="center">
-  <img src="assets/fig_loss.png" width="80%" alt="Loss curve"/>
-</p>
-<p align="center">
-  <img src="assets/fig_error.png" width="80%" alt="Error map"/>
-</p>
-<p align="center">
-  <img src="assets/fig_progress.png" width="90%" alt="Reconstruction progress"/>
-</p>
 
 ### Latent-space diagnostics
 
 - Optimized latent norm `‖z*‖ = 13.44` vs. expected `√100 = 10` (drifts from the prior, since `z` is unregularized).
 - Linear interpolation between `z*` and a random latent gives smooth, plausible morphs, so the latent space is locally smooth.
 
-<p align="center">
-  <img src="assets/fig_interp.png" width="90%" alt="Latent interpolation"/>
-</p>
 
 ### Random-restart robustness (5 restarts, same target)
 
@@ -163,9 +136,6 @@ Mean MSE 0.01158, mean PSNR 19.39 dB, mean SSIM 0.495. Optimized latents end up 
 
 Runtime scales approximately linearly with step count (about 5 ms/step, about 200 steps/s on a T4).
 
-<p align="center">
-  <img src="assets/fig_ablation.png" width="95%" alt="Ablation study"/>
-</p>
 
 ---
 
